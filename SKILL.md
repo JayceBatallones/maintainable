@@ -27,6 +27,8 @@ Invoked automatically by `/prepush-check`. Analyze only changed/new files. Repor
 | Component | < 200 LOC | 200–500 LOC | > 500–600 LOC |
 | File | < 400 LOC | 400–1000 LOC | > 1000–2000 LOC |
 
+**±20% tolerance:** All thresholds above have a ±20% tolerance band. A unit within 20% above a boundary is treated as the lower severity (e.g., a 22 LOC function stays Green, a 110 LOC function stays Yellow). A unit within 20% below a boundary gets an early warning at the higher severity (e.g., a 17 LOC function that is growing gets a soft Yellow hint). Apply the tolerance to every boundary in the table — Green/Yellow, Yellow/Red.
+
 **Counting rules:**
 - Count only executable lines (exclude blank lines, import statements, type definitions, and comments)
 - For components: count the entire component function body including JSX
